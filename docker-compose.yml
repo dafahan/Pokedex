@@ -1,0 +1,28 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - pokedex-network
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    command: npm run dev
+    networks:
+      - pokedex-network
+    depends_on:
+      - backend
+
+networks:
+  pokedex-network:
+    driver: bridge

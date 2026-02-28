@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Tata Letak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800 p-4 md:p-6 lg:p-8 font-sans">
+    
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+            <div class="lg:col-span-3 bg-[#ffe4e6] rounded-md flex flex-col items-center justify-center min-h-[300px] shadow-sm">
+                <h1 class="text-3xl lg:text-4xl font-normal tracking-wide text-black">CAROUSEL BANNER</h1>
+                <div class="flex gap-2 mt-8">
+                    <div class="w-6 h-1.5 bg-orange-400 rounded-full"></div>
+                    <div class="w-2 h-1.5 bg-gray-300 rounded-full"></div>
+                    <div class="w-2 h-1.5 bg-gray-300 rounded-full"></div>
+                </div>
+            </div>
+            
+            <div class="flex flex-row lg:flex-col gap-4">
+                <div class="bg-[#ffe4e6] rounded-md flex items-center justify-center flex-1 min-h-[140px] shadow-sm">
+                    <h2 class="text-2xl text-black font-normal">Static Banner</h2>
+                </div>
+                <div class="bg-[#ffe4e6] rounded-md flex items-center justify-center flex-1 min-h-[140px] shadow-sm">
+                    <h2 class="text-2xl text-black font-normal">Static Banner</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            
+            <div class="hidden lg:flex bg-[#f1f5f9] rounded-md items-center justify-center min-h-[500px]">
+                <h2 class="text-2xl text-black font-normal text-center">Static<br>Image</h2>
+            </div>
+
+            <div class="lg:col-span-3 flex flex-col gap-6">
+                
+                <div class="flex gap-3">
+                    <input type="text" placeholder="Pokemon Name" class="flex-1 border border-gray-200 rounded-md px-4 py-2 text-sm focus:outline-none focus:border-gray-400 transition-colors shadow-sm">
+                    <button class="bg-[#f59e0b] hover:bg-orange-500 text-white font-medium px-8 py-2 rounded-md transition-colors text-sm shadow-sm">Search</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    
+                    <div class="border border-gray-200 rounded-lg p-3 flex items-center gap-4 bg-white shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-gray-100 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png" alt="Ivysaur" class="w-full h-full object-cover mix-blend-multiply">
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-800">Ivysaur</div>
+                            <div class="flex gap-1 mt-1">
+                                <span class="text-[10px] font-medium bg-gray-100 border border-gray-200 text-gray-600 px-2 py-0.5 rounded-sm">Grass</span>
+                                <span class="text-[10px] font-medium bg-gray-100 border border-gray-200 text-gray-600 px-2 py-0.5 rounded-sm">Poison</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-3 flex items-center gap-4 bg-white shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-gray-100 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png" alt="Charizard" class="w-full h-full object-cover mix-blend-multiply">
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-800">Charizard</div>
+                            <div class="flex gap-1 mt-1">
+                                <span class="text-[10px] font-medium bg-gray-100 border border-gray-200 text-gray-600 px-2 py-0.5 rounded-sm">Fire</span>
+                                <span class="text-[10px] font-medium bg-gray-100 border border-gray-200 text-gray-600 px-2 py-0.5 rounded-sm">Flying</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-3 flex items-center gap-4 bg-white shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-gray-100 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/100.png" alt="Voltorb" class="w-full h-full object-cover mix-blend-multiply">
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-gray-800">Voltorb</div>
+                            <div class="flex gap-1 mt-1">
+                                <span class="text-[10px] font-medium bg-gray-100 border border-gray-200 text-gray-600 px-2 py-0.5 rounded-sm">Electric</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+
+                        const cardHTML = document.querySelectorAll('.border.border-gray-200.rounded-lg.p-3')[0].outerHTML;
+                        for(let i=0; i<9; i++) {
+                            document.write(cardHTML);
+                        }
+                    </script>
+
+                </div>
+            </div>
+
+            <div class="hidden lg:flex bg-[#f1f5f9] rounded-md items-center justify-center min-h-[500px]">
+                <h2 class="text-2xl text-black font-normal text-center">Static<br>Image</h2>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
