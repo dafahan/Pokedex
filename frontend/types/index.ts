@@ -12,6 +12,20 @@ export interface Pokemon {
   imgAlt: string;
 }
 
+export interface Stat {
+  label: string;
+  value: number;
+  barColor: string;
+}
+
+export interface EvolutionStage {
+  id: string;
+  name: string;
+  img: string;
+  levelRequired?: number;
+  isCurrent?: boolean;
+}
+
 export interface CarouselSlide {
   id: number;
   image: string;

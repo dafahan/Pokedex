@@ -1,0 +1,432 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Pokédex API",
+        "description": "A proxy API for PokéAPI (pokeapi.co) with 7-day response caching.",
+        "contact": {
+            "email": "admin@pokedex.local"
+        },
+        "license": {
+            "name": "MIT"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api/v1",
+            "description": "API v1"
+        }
+    ],
+    "paths": {
+        "/pokemon": {
+            "get": {
+                "tags": [
+                    "Pokémon"
+                ],
+                "summary": "List Pokémon",
+                "description": "Returns a paginated list of Pokémon with sprites, types, and stats.",
+                "operationId": "e675a01be1268fb440dc33788c9b9fd8",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results per page (max 100)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 20,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "Number of results to skip",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 0,
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer",
+                                            "example": 1302
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/PokemonSummary"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "502": {
+                        "description": "Upstream PokeAPI error"
+                    }
+                }
+            }
+        },
+        "/pokemon/{id}": {
+            "get": {
+                "tags": [
+                    "Pokémon"
+                ],
+                "summary": "Get a Pokémon",
+                "description": "Returns detailed information about a single Pokémon by its ID or name.",
+                "operationId": "0fa531d7e05435aa65acc077243b5e91",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Pokémon ID (number) or name (string)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "charizard"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PokemonDetail"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Pokémon not found"
+                    },
+                    "502": {
+                        "description": "Upstream PokeAPI error"
+                    }
+                }
+            }
+        },
+        "/types": {
+            "get": {
+                "tags": [
+                    "Types"
+                ],
+                "summary": "List Pokémon types",
+                "description": "Returns all Pokémon types.",
+                "operationId": "62c03d69c765a8e52ae5c188c13b159a",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of results per page (max 100)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 50,
+                            "maximum": 100,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "description": "Number of results to skip",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 0,
+                            "minimum": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "count": {
+                                            "type": "integer",
+                                            "example": 20
+                                        },
+                                        "next": {
+                                            "type": "string",
+                                            "nullable": true
+                                        },
+                                        "previous": {
+                                            "type": "string",
+                                            "nullable": true
+                                        },
+                                        "results": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "fire"
+                                                    },
+                                                    "url": {
+                                                        "type": "string",
+                                                        "example": "https://pokeapi.co/api/v2/type/10/"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "Upstream PokeAPI error"
+                    }
+                }
+            }
+        },
+        "/types/{id}": {
+            "get": {
+                "tags": [
+                    "Types"
+                ],
+                "summary": "Get a Pokémon type",
+                "description": "Returns detailed information about a Pokémon type, including damage relations.",
+                "operationId": "96a92d92fbef0b7fbcefd9d5de062ce0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Type ID (number) or name (string)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "fire"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer",
+                                            "example": 10
+                                        },
+                                        "name": {
+                                            "type": "string",
+                                            "example": "fire"
+                                        },
+                                        "damage_relations": {
+                                            "description": "Damage multiplier relationships with other types",
+                                            "type": "object"
+                                        },
+                                        "pokemon": {
+                                            "description": "Pokémon that have this type",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Type not found"
+                    },
+                    "502": {
+                        "description": "Upstream PokeAPI error"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "PokemonType": {
+                "properties": {
+                    "slot": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "fire"
+                    },
+                    "url": {
+                        "type": "string",
+                        "example": "https://pokeapi.co/api/v2/type/10/"
+                    }
+                },
+                "type": "object"
+            },
+            "PokemonStat": {
+                "properties": {
+                    "base_stat": {
+                        "type": "integer",
+                        "example": 78
+                    },
+                    "effort": {
+                        "type": "integer",
+                        "example": 0
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "hp"
+                    }
+                },
+                "type": "object"
+            },
+            "PokemonAbility": {
+                "properties": {
+                    "slot": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "is_hidden": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "blaze"
+                    },
+                    "url": {
+                        "type": "string",
+                        "example": "https://pokeapi.co/api/v2/ability/66/"
+                    }
+                },
+                "type": "object"
+            },
+            "PokemonSprites": {
+                "properties": {
+                    "front_default": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "front_shiny": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "official_artwork": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "official_artwork_shiny": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "PokemonSummary": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 6
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "charizard"
+                    },
+                    "height": {
+                        "type": "integer",
+                        "example": 17
+                    },
+                    "weight": {
+                        "type": "integer",
+                        "example": 905
+                    },
+                    "sprites": {
+                        "$ref": "#/components/schemas/PokemonSprites"
+                    },
+                    "types": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PokemonType"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "PokemonDetail": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/PokemonSummary"
+                    },
+                    {
+                        "properties": {
+                            "base_experience": {
+                                "type": "integer",
+                                "example": 240
+                            },
+                            "order": {
+                                "type": "integer",
+                                "example": 7
+                            },
+                            "moves_count": {
+                                "type": "integer",
+                                "example": 96
+                            },
+                            "stats": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/PokemonStat"
+                                }
+                            },
+                            "abilities": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/PokemonAbility"
+                                }
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Pokémon",
+            "description": "Pokémon"
+        },
+        {
+            "name": "Types",
+            "description": "Types"
+        }
+    ]
+}

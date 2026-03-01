@@ -31,6 +31,9 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #d4d4d4;
 }
+.debug{
+  outline: 1px solid red;
+}
 
 .pokemon-card-gradient {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);

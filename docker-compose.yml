@@ -1,28 +1,70 @@
-
 services:
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: pokedex-redis
+    restart: always
+    command: redis-server --save "" --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - npm_network
+
+  # Backend (Laravel)
   backend:
+    container_name: pokedex-backend
     build:
       context: ./backend
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app
-    networks:
-      - pokedex-network
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      APP_NAME: Pokedex
+      APP_ENV: production
+      APP_KEY: ${APP_KEY}
+      APP_DEBUG: "false"
+      APP_URL: ${APP_URL:-https://api-pokedex.dafahan.dev}
 
-  frontend:
-    image: node:20-alpine
-    working_dir: /app
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./frontend:/app
-    command: npm run dev
+      DB_CONNECTION: sqlite
+
+      SESSION_DRIVER: cookie
+      CACHE_STORE: redis
+      CACHE_PREFIX: pokedex
+
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: "null"
+
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: warning
+
+      L5_SWAGGER_GENERATE_ALWAYS: "false"
+      L5_SWAGGER_UI_DOC_EXPANSION: none
+      L5_SWAGGER_UI_PERSIST_AUTHORIZATION: "true"
+    depends_on:
+      redis:
+        condition: service_healthy
     networks:
-      - pokedex-network
+      - npm_network
+
+  # Frontend (Next.js)
+  frontend:
+    container_name: pokedex-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api-pokedex.dafahan.dev/api/v1}
+    restart: always
     depends_on:
       - backend
+    networks:
+      - npm_network
 
 networks:
-  pokedex-network:
-    driver: bridge
+  npm_network:
+    name: npm_default
+    external: true
