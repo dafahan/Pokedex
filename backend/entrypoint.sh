@@ -3,12 +3,9 @@ set -e
 
 echo "==> Setting up Laravel..."
 
-# Ensure SQLite database file exists
+# Laravel requires the SQLite file to exist even though this app does not use
+# any database tables — all caching is handled by Redis.
 touch /var/www/database/database.sqlite
-
-# Run database migrations
-echo "==> Running migrations..."
-php artisan migrate --force
 
 # Cache routes for performance (configs have env-injected values at runtime)
 echo "==> Caching routes..."
