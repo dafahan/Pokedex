@@ -4,8 +4,13 @@ set -e
 echo "==> Setting up Laravel..."
 
 # Laravel requires the SQLite file to exist even though this app does not use
-# any database tables — all caching is handled by Redis.
+# any database tables — caching is handled by the file driver.
 touch /var/www/database/database.sqlite
+
+# Generate Swagger/OpenAPI docs (L5_SWAGGER_GENERATE_ALWAYS=false in prod,
+# so we generate once manually on each container start)
+echo "==> Generating Swagger docs..."
+php artisan l5-swagger:generate
 
 # Cache routes for performance (configs have env-injected values at runtime)
 echo "==> Caching routes..."

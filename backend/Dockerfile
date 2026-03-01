@@ -50,6 +50,7 @@ RUN mkdir -p storage/logs \
         storage/framework/cache \
         storage/framework/sessions \
         storage/framework/views \
+        storage/api-docs \
         bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
     && touch database/database.sqlite
