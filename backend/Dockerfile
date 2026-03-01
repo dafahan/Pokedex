@@ -37,12 +37,6 @@ RUN docker-php-ext-install \
     bcmath \
     opcache
 
-# Install phpredis (for Redis cache)
-RUN apk add --no-cache $PHPIZE_DEPS \
-    && pecl install redis \
-    && docker-php-ext-enable redis \
-    && apk del $PHPIZE_DEPS
-
 WORKDIR /var/www
 
 # Copy application code

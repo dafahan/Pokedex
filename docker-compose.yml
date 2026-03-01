@@ -1,18 +1,4 @@
 services:
-  # Redis Cache
-  redis:
-    image: redis:7-alpine
-    container_name: pokedex-redis
-    restart: always
-    command: redis-server --save "" --appendonly no
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-    networks:
-      - npm_network
-
   # Backend (Laravel)
   backend:
     container_name: pokedex-backend
@@ -30,13 +16,7 @@ services:
       DB_CONNECTION: sqlite
 
       SESSION_DRIVER: cookie
-      CACHE_STORE: redis
-      CACHE_PREFIX: pokedex
-
-      REDIS_CLIENT: phpredis
-      REDIS_HOST: redis
-      REDIS_PORT: 6379
-      REDIS_PASSWORD: "null"
+      CACHE_STORE: file
 
       LOG_CHANNEL: stderr
       LOG_LEVEL: warning
@@ -44,9 +24,6 @@ services:
       L5_SWAGGER_GENERATE_ALWAYS: "false"
       L5_SWAGGER_UI_DOC_EXPANSION: none
       L5_SWAGGER_UI_PERSIST_AUTHORIZATION: "true"
-    depends_on:
-      redis:
-        condition: service_healthy
     networks:
       - npm_network
 

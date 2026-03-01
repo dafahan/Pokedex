@@ -86,25 +86,6 @@ Laravel requires the SQLite file to exist on startup even though this app doesn'
 touch database/database.sqlite
 ```
 
-**Configure cache (optional — Redis)**
-
-By default the `.env.example` uses `CACHE_STORE=redis`. If you don't have Redis running locally, switch to file cache:
-
-```env
-# backend/.env
-CACHE_STORE=file
-```
-
-If you do have Redis running:
-
-```env
-CACHE_STORE=redis
-CACHE_PREFIX=pokedex
-REDIS_CLIENT=phpredis     # or predis
-REDIS_HOST=127.0.0.1
-REDIS_PORT=6379
-```
-
 **Start the backend server**
 
 ```bash
@@ -288,8 +269,8 @@ GET /api/v1/types/fire
 
 ## Caching
 
-Responses are cached in Redis with a **7-day TTL** keyed by endpoint + params.
-On a cache miss, the backend fetches from [pokeapi.co](https://pokeapi.co) — Pokémon list uses `Http::pool()` to fetch all detail pages in parallel, and the detail endpoint fetches `/pokemon/{id}` and `/pokemon-species/{id}` in parallel to include the description and category.
+Responses are cached using Laravel's **file cache** with a **7-day TTL** keyed by endpoint + params (stored in `storage/framework/cache`).
+On a cache miss, the backend fetches from [pokeapi.co](https://pokeapi.co) — the Pokémon list uses `Http::pool()` to fetch all detail pages in parallel, and the detail endpoint fetches `/pokemon/{id}` and `/pokemon-species/{id}` in parallel to include the description and category.
 
 To flush the cache locally:
 

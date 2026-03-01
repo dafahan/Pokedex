@@ -107,8 +107,6 @@ fi
 print_status "Applying manifests..."
 kubectl apply -f k8s/00-namespace.yaml
 kubectl apply -f k8s/01-secrets.yaml
-kubectl apply -f k8s/02-storage.yaml
-kubectl apply -f k8s/03-redis.yaml
 kubectl apply -f k8s/04-pokedex-app.yaml
 kubectl apply -f k8s/05-ingress.yaml
 
@@ -154,7 +152,6 @@ echo "Useful commands:"
 echo "  Watch pods       : kubectl get pods -n pokedex -w"
 echo "  Backend logs     : kubectl logs -n pokedex -l component=backend -f"
 echo "  Frontend logs    : kubectl logs -n pokedex -l component=frontend -f"
-echo "  Redis logs       : kubectl logs -n pokedex -l component=redis -f"
 echo ""
 echo "Test API:"
 echo "  curl https://api-pokedex.dafahan.dev/api/v1/pokemon?limit=5"
